@@ -1,0 +1,174 @@
+import { useCallback, useEffect, useState } from 'react';
+import { api } from '../api.js';
+import { useAuth } from '../AuthContext.jsx';
+import PipelineBar from '../components/PipelineBar.jsx';
+import ApplicationRow from '../components/ApplicationRow.jsx';
+import ApplicationForm from '../components/ApplicationForm.jsx';
+
+export default function Dashboard() {
+  const { user, logout } = useAuth();
+  const [applications, setApplications] = useState([]);
+  const [stats, setStats] = useState(null);
+  const [status, setStatus] = useState('');
+  const [search, setSearch] = useState('');
+  const [q, setQ] = useState('');
+  const [sort, setSort] = useState('recent');
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+  const [editing, setEditing] = useState(null); // null | 'new' | application object
+
+  // Wait for a pause in typing before hitting the API
+  useEffect(() => {
+    const t = setTimeout(() => setQ(search.trim()), 300);
+    return () => clearTimeout(t);
+  }, [search]);
+
+  const loadStats = useCallback(() => api.stats().then(setStats).catch((e) => setError(e.message)), []);
+
+  const loadList = useCallback(async () => {
+    try {
+      const res = await api.listApplications({ status, q, sort });
+      setApplications(res.applications);
+      setError('');
+    } catch (e) {
+      setError(e.message);
+    } finally {
+      setLoading(false);
+    }
+  }, [status, q, sort]);
+
+  useEffect(() => {
+    loadList();
+  }, [loadList]);
+
+  useEffect(() => {
+    loadStats();
+  }, [loadStats]);
+
+  const refresh = () => Promise.all([loadList(), loadStats()]);
+
+  async function save(data) {
+    if (editing === 'new') await api.createApplication(data);
+    else await api.updateApplication(editing._id, data);
+    setEditing(null);
+    await refresh();
+  }
+
+  async function changeStatus(app, next) {
+    try {
+      await api.updateApplication(app._id, { status: next });
+      await refresh();
+    } catch (e) {
+      setError(e.message);
+    }
+  }
+
+  async function remove(app) {
+    try {
+      await api.deleteApplication(app._id);
+      await refresh();
+    } catch (e) {
+      setError(e.message);
+    }
+  }
+
+  const filtering = Boolean(status || q);
+  const summary = stats
+    ? `${stats.total} tracked${stats.dueSoon ? `, ${stats.dueSoon} with a deadline in the next 7 days` : ''}.`
+    : '';
+
+  return (
+    <div className="shell">
+      <header className="topbar">
+        <span className="wordmark">InternTrack</span>
+        <div className="who">
+          <span>{user.name}</span>
+          <button className="btn small ghost" onClick={logout}>Sign out</button>
+        </div>
+      </header>
+
+      <main>
+        <section className="intro">
+          <div>
+            <h1>Your applications</h1>
+            <p className="summary" aria-live="polite">{summary}</p>
+          </div>
+          <button className="btn primary" onClick={() => setEditing('new')}>Add application</button>
+        </section>
+
+        <PipelineBar stats={stats} active={status} onSelect={setStatus} />
+
+        <div className="toolbar">
+          <label className="search">
+            <span className="sr-only">Search applications</span>
+            <input
+              type="search"
+              placeholder="Search company, role or location"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
+          </label>
+          <label className="sort">
+            Sort by
+            <select value={sort} onChange={(e) => setSort(e.target.value)}>
+              <option value="recent">Recently updated</option>
+              <option value="deadline">Nearest deadline</option>
+              <option value="applied">Applied date</option>
+              <option value="company">Company A–Z</option>
+            </select>
+          </label>
+          {filtering && (
+            <button
+              className="btn small ghost"
+              onClick={() => {
+                setStatus('');
+                setSearch('');
+              }}
+            >
+              Clear filters
+            </button>
+          )}
+        </div>
+
+        {error && <p className="banner error" role="alert">{error}</p>}
+
+        {loading ? (
+          <div className="loading-list" aria-label="Loading applications">
+            <div className="loading-row" /><div className="loading-row" /><div className="loading-row" />
+          </div>
+        ) : applications.length === 0 ? (
+          <div className="empty">
+            {filtering ? (
+              <p>No applications match these filters.</p>
+            ) : (
+              <>
+                <p>No applications yet. Add the first role you are applying to and it will show up in your pipeline.</p>
+                <button className="btn primary" onClick={() => setEditing('new')}>Add application</button>
+              </>
+            )}
+          </div>
+        ) : (
+          <ul className="rows">
+            {applications.map((app) => (
+              <ApplicationRow
+                key={app._id}
+                app={app}
+                onStatusChange={changeStatus}
+                onEdit={setEditing}
+                onDelete={remove}
+              />
+            ))}
+          </ul>
+        )}
+      </main>
+
+      {editing && (
+        <ApplicationForm
+          initial={editing === 'new' ? null : editing}
+          onSave={save}
+          onClose={() => setEditing(null)}
+        />
+      )}
+    </div>
+  );
+}

@@ -1,0 +1,15 @@
+{
+  "name": "interntrack",
+  "version": "1.0.0",
+  "private": true,
+  "description": "InternTrack - MERN application tracker for internships and jobs",
+  "scripts": {
+    "install:all": "npm install && npm install --prefix server && npm install --prefix client",
+    "dev": "concurrently -n api,web -c blue,green \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "dev:memory": "concurrently -n api,web -c blue,green \"npm run dev:memory --prefix server\" \"npm run dev --prefix client\"",
+    "test": "npm test --prefix server"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
