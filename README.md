@@ -31,6 +31,17 @@ This section records the work completed for InternTrack so far:
 
 Features that require third-party platform permissions have deliberately not been presented as available: InternTrack does not sign in to job platforms or Gmail on your behalf.
 
+## AI-assisted development with Code0
+
+Code0 was used as a coding assistant during the development of InternTrack. The work followed the requests made in the Code0 chat:
+
+- **Build and troubleshoot the tracker:** Set up the MERN application, resolved reported sign-in and reset-link problems, added demo data and development modes, and checked core application tracking behavior.
+- **Make job entry easier:** Added public job-page suggestions and a bookmarklet that pre-fills the job title and URL for the user to review. The requested LinkedIn, Naukri, and Gmail account integrations were not added because they require supported permissions and privacy-safe access.
+- **Improve planning:** Added a calendar, personal reminders, recruiter/referral contacts, resume and cover-letter version records, interview preparation tasks, pipeline insights, and data exports.
+- **Maintain the project:** Added validation and API tests, documented setup and limitations, and kept the README and code aligned with the delivered features.
+
+The features are implemented in the repository; Code0 is not a runtime dependency. Server tests and the client production build passed in local checks. SMTP delivery and fetching live third-party job pages depend on external configuration and access and were not confirmed by those checks.
+
 ## Screenshots
 
 ![InternTrack screenshot 1](https://github.com/user-attachments/assets/a010d2f3-3c80-4aa7-b32d-e7156fa09be9)
