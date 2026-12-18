@@ -186,7 +186,13 @@ The tests start throwaway MongoDB instances (the first run may download a MongoD
 
 ## Screenshots
 
-_Add 2-3 screenshots here: sign-in, dashboard with the pipeline bar, and the add/edit dialog._
+
+<img width="362" height="374" alt="Screenshot 2026-12-17 020149" src="https://github.com/user-attachments/assets/a010d2f3-3c80-4aa7-b32d-e7156fa09be9" />
+<img width="522" height="506" alt="Screenshot 2026-12-18 165331" src="https://github.com/user-attachments/assets/706cdeed-61f8-44c3-a69f-3e0393e7b80f" />
+<img width="266" height="468" alt="Screenshot 2026-12-18 165356" src="https://github.com/user-attachments/assets/928906f6-0731-436f-b398-3861cef27a47" />
+<img width="524" height="497" alt="Screenshot 2026-12-18 170241" src="https://github.com/user-attachments/assets/a7a5294a-7dd8-48c7-87c4-219cfbe582ab" />
+<img width="362" height="196" alt="Screenshot 2026-12-18 170957" src="https://github.com/user-attachments/assets/84f126df-aebb-4d61-9d37-4a244d2193a2" />
+<img width="395" height="269" alt="Screenshot 2026-12-18 170944" src="https://github.com/user-attachments/assets/eea3f760-edb9-4a51-97a6-2566e0456d64" />
 
 ## AI development experience (Code0)
 
