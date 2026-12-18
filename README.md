@@ -31,6 +31,15 @@ This section records the work completed for InternTrack so far:
 
 Features that require third-party platform permissions have deliberately not been presented as available: InternTrack does not sign in to job platforms or Gmail on your behalf.
 
+## Screenshots
+
+![InternTrack screenshot 1](https://github.com/user-attachments/assets/a010d2f3-3c80-4aa7-b32d-e7156fa09be9)
+![InternTrack screenshot 2](https://github.com/user-attachments/assets/706cdeed-61f8-44c3-a69f-3e0393e7b80f)
+![InternTrack screenshot 3](https://github.com/user-attachments/assets/928906f6-0731-436f-b398-3861cef27a47)
+![InternTrack screenshot 4](https://github.com/user-attachments/assets/a7a5294a-7dd8-48c7-87c4-219cfbe582ab)
+![InternTrack screenshot 5](https://github.com/user-attachments/assets/84f126df-aebb-4d61-9d37-4a244d2193a2)
+![InternTrack screenshot 6](https://github.com/user-attachments/assets/eea3f760-edb9-4a51-97a6-2566e0456d64)
+
 ## Technology
 
 | Area | Technologies |
