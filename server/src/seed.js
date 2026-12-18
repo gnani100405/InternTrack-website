@@ -8,7 +8,7 @@ const DEMO_PASSWORD = 'Demo@12345';
 
 const daysFromNow = (days) => new Date(Date.now() + days * 24 * 60 * 60 * 1000);
 const sampleApplications = [
-  { company: 'Northstar Labs', role: 'Software Engineering Intern', status: 'Interview', location: 'Bengaluru, Remote', jobUrl: 'https://example.com/northstar', appliedDate: daysFromNow(-18), deadline: daysFromNow(3), notes: 'Technical interview on Friday. Review data structures.' },
+  { company: 'Northstar Labs', role: 'Software Engineering Intern', status: 'Interview', location: 'Bengaluru, Remote', jobUrl: 'https://example.com/northstar', appliedDate: daysFromNow(-18), deadline: daysFromNow(3), interviewDate: daysFromNow(2), notes: 'Technical interview on Friday. Review data structures.' },
   { company: 'Greenline Analytics', role: 'Data Analyst Intern', status: 'Assessment', location: 'Hyderabad', jobUrl: 'https://example.com/greenline', appliedDate: daysFromNow(-12), deadline: daysFromNow(5), notes: 'Complete the SQL and Excel assessment.' },
   { company: 'PixelForge', role: 'Frontend Intern', status: 'Applied', location: 'Remote', jobUrl: 'https://example.com/pixelforge', appliedDate: daysFromNow(-7), deadline: daysFromNow(8), notes: 'Application submitted with portfolio.' },
   { company: 'CloudArc', role: 'Backend Engineering Intern', status: 'Wishlist', location: 'Chennai', jobUrl: 'https://example.com/cloudarc', appliedDate: daysFromNow(-2), deadline: daysFromNow(14), notes: 'Ask a recruiter about team allocation.' },
@@ -22,16 +22,14 @@ async function seed() {
   if (!uri) throw new Error('MONGODB_URI is not set');
 
   await mongoose.connect(uri);
-  let user = await User.findOne({ email: DEMO_EMAIL }).select('+password');
-  if (!user) {
-    user = await User.create({ name: 'Demo User', email: DEMO_EMAIL, password: DEMO_PASSWORD });
-  } else {
-    user.name = 'Demo User';
-    user.password = DEMO_PASSWORD;
-    await user.save();
+  const existingUser = await User.findOne({ email: DEMO_EMAIL });
+  if (existingUser) {
+    console.log(`Demo account ${DEMO_EMAIL} already exists; no data was changed`);
+    await mongoose.disconnect();
+    return;
   }
 
-  await Application.deleteMany({ user: user._id });
+  const user = await User.create({ name: 'Demo User', email: DEMO_EMAIL, password: DEMO_PASSWORD });
   await Application.insertMany(sampleApplications.map((application) => ({ ...application, user: user._id })));
   console.log(`Seeded ${sampleApplications.length} applications for ${DEMO_EMAIL}`);
   await mongoose.disconnect();

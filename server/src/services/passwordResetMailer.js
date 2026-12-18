@@ -31,12 +31,23 @@ function isConfigured() {
   return Boolean(getConfig());
 }
 
+function isDevelopmentLinkEnabled() {
+  return process.env.NODE_ENV !== 'production' && process.env.DEV_RESET_LINKS === 'true';
+}
+
 async function sendPasswordResetEmail(email, token) {
   const config = getConfig();
-  if (!config) throw Object.assign(new Error('SMTP is not configured'), { code: 'SMTP_NOT_CONFIGURED' });
-
   const resetUrl = new URL('/reset-password', process.env.CLIENT_ORIGIN || 'http://localhost:5173');
   resetUrl.searchParams.set('token', token);
+
+  if (!config) {
+    if (!isDevelopmentLinkEnabled()) {
+      throw Object.assign(new Error('SMTP is not configured'), { code: 'SMTP_NOT_CONFIGURED' });
+    }
+    console.info('Development-only password reset link (do not share):', resetUrl.toString());
+    return;
+  }
+
   const transporter = nodemailer.createTransport(config);
   await transporter.sendMail({
     from: process.env.MAIL_FROM,
@@ -46,4 +57,4 @@ async function sendPasswordResetEmail(email, token) {
   });
 }
 
-module.exports = { isConfigured, sendPasswordResetEmail };
+module.exports = { isConfigured, isDevelopmentLinkEnabled, sendPasswordResetEmail };

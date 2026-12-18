@@ -7,6 +7,7 @@
     "start": "node src/index.js",
     "dev": "nodemon src/index.js",
     "dev:memory": "node scripts/dev-memory.js",
+    "dev:persistent": "node scripts/dev-persistent.js",
     "seed": "node src/seed.js",
     "test": "jest --runInBand --forceExit"
   },

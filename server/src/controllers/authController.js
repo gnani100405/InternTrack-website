@@ -35,7 +35,7 @@ exports.login = asyncHandler(async (req, res) => {
 });
 
 exports.requestPasswordReset = asyncHandler(async (req, res) => {
-  if (!passwordResetMailer.isConfigured()) {
+  if (!passwordResetMailer.isConfigured() && !passwordResetMailer.isDevelopmentLinkEnabled()) {
     return res.status(503).json({ message: 'Password reset email is not configured. Contact the administrator.' });
   }
 
