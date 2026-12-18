@@ -214,6 +214,4 @@ npm run build --prefix client
 
 Latest checked locally: all 20 server tests passed and the client production build succeeded.
 
-## GitHub and contribution notes
 
-Commit source code, tests, lockfiles, `.env.example`, and this README. Do not commit `server/.env`, `node_modules/`, `client/dist/`, `server/data/`, or local editor settings. The repository `.gitignore` excludes environment files, dependencies, build output, local database files, and local Code0/Vite files.
